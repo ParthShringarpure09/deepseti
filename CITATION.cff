@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "DeepSeti: Self-Supervised Anomaly Detection for Radio Technosignature Searches"
+authors:
+  - family-names: Shringarpure
+    given-names: Parth
+    affiliation: University of Glasgow
+type: software
+version: 0.1.0
+date-released: 2026-10-18
+license: MIT
+repository-code: "https://github.com/ParthShringarpure09/deepseti"
+keywords:
+  - SETI
+  - technosignatures
+  - anomaly detection
+  - self-supervised learning
+  - masked autoencoder
+  - radio astronomy
+  - Breakthrough Listen

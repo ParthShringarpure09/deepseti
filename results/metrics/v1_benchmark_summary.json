@@ -1,0 +1,35 @@
+{
+  "description": "Consolidated V1 synthetic-injection benchmark results (700 clean/injected pairs, observation-level held-out development-test split). Values copied from the executed outputs of notebooks 05 (PCA), 06/07 (ConvAE V3) and 09 (ViT-MAE V1). Scoring for every model: mean of the top-fraction squared reconstruction errors per frame.",
+  "benchmark": {
+    "pairs": 700,
+    "snr_levels": [0.5, 1.0, 2.0, 5.0, 10.0],
+    "morphologies": ["burst", "intermittent", "linear_drift", "multiple_carriers", "nonlinear_drift", "stationary_narrowband"]
+  },
+  "models": {
+    "PCA": {
+      "source": "notebooks/05_pca_baseline.ipynb, results/pca_baseline.json",
+      "config": "64 components, top 0.2% error",
+      "auroc": 0.6769,
+      "auprc": 0.6436,
+      "auroc_by_snr": {"0.5": 0.506, "1.0": 0.545, "2.0": 0.627, "5.0": 0.793, "10.0": 0.900},
+      "auroc_by_morphology": {"burst": 0.723, "intermittent": 0.581, "linear_drift": 0.661, "multiple_carriers": 0.699, "nonlinear_drift": 0.656, "stationary_narrowband": 0.697}
+    },
+    "ConvAE": {
+      "source": "notebooks/06_conv_autoencoder.ipynb, notebooks/07_baseline_comparison.ipynb",
+      "config": "ConvAutoencoderV3, top 0.025% error (frozen on validation)",
+      "auroc": 0.6959,
+      "auprc": 0.6706,
+      "auroc_by_snr": {"0.5": 0.502, "1.0": 0.530, "2.0": 0.620, "5.0": 0.859, "10.0": 0.940},
+      "auroc_by_morphology": {"burst": 0.693, "intermittent": 0.619, "linear_drift": 0.738, "multiple_carriers": 0.679, "nonlinear_drift": 0.719, "stationary_narrowband": 0.681}
+    },
+    "ViT-MAE": {
+      "source": "notebooks/09_vit_mae_anomaly_scoring.ipynb, results/metrics/vit_mae_dev_test_summary.json",
+      "config": "patch 4x64, mask ratio 0.75, epoch 125, masked top 0.2% error",
+      "auroc": 0.5785,
+      "auprc": 0.5504,
+      "paired_win_rate": 0.7457,
+      "auroc_by_snr": {"0.5": 0.501, "1.0": 0.506, "2.0": 0.525, "5.0": 0.619, "10.0": 0.743},
+      "auroc_by_morphology": {"burst": 0.602, "intermittent": 0.524, "linear_drift": 0.570, "multiple_carriers": 0.598, "nonlinear_drift": 0.560, "stationary_narrowband": 0.600}
+    }
+  }
+}
