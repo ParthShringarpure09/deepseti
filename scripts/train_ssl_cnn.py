@@ -9,7 +9,7 @@ import platform
 import random
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -104,7 +104,7 @@ def load_config(path: Path) -> dict:
         config = yaml.safe_load(handle)
 
     if not isinstance(config, dict):
-        raise ValueError(
+        raise TypeError(
             f"Expected YAML configuration dictionary, got {type(config)}."
         )
 
@@ -131,7 +131,7 @@ def git_commit() -> str | None:
 
 def utc_now() -> str:
     return datetime.now(
-        timezone.utc
+        UTC
     ).isoformat()
 
 

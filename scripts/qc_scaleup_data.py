@@ -9,7 +9,6 @@ from urllib.parse import urlparse
 import numpy as np
 from blimpy import Waterfall
 
-
 MANIFEST = Path("configs/data/scaleup_observations.csv")
 RAW_ROOT = Path("data/raw/scaleup_mid")
 
@@ -86,7 +85,7 @@ def main() -> None:
             del wf
             del data
 
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - record any download failure and continue
             failed.append((target, split, repr(exc)))
             print(
                 f"[{i:02d}/{len(rows)}] FAIL "

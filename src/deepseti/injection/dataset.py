@@ -1,15 +1,15 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 import numpy as np
 from blimpy import Waterfall
 
-from deepseti.preprocessing.frames import extract_frames
 from deepseti.injection.benchmark import (
     apply_benchmark_case,
     assign_cases_to_frames,
 )
-from deepseti.preprocessing.frames import robust_normalize_frame
+from deepseti.preprocessing.frames import extract_frames, robust_normalize_frame
+
 
 def load_observation_frames(
     file_path: str | Path,

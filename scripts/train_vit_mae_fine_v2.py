@@ -36,19 +36,16 @@ from typing import Any
 import numpy as np
 import torch
 import yaml
-from torch.utils.data import DataLoader, TensorDataset
+from torch.utils.data import DataLoader
 
 # Allow running without an editable install of the package.
 _src = Path(__file__).resolve().parent.parent / "src"
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 
-from deepseti.injection.dataset import load_split_frame_pool
 from deepseti.models.vit_mae import ViTMAE, masked_reconstruction_loss
-from deepseti.preprocessing.frames import normalize_frames
-from deepseti.utils.device import detect_device
 from deepseti.training.fine_v2_dataset import FineV2ShardedDataset
-
+from deepseti.utils.device import detect_device
 
 # ---------------------------------------------------------------------------
 # DataLoader worker seed — top-level function, spawn-safe on Windows
@@ -82,7 +79,7 @@ def _git_commit() -> str:
             check=True,
         )
         return out.stdout.strip()
-    except Exception:
+    except Exception:  # noqa: BLE001 - provenance lookup is best-effort
         return "unavailable"
 
 
@@ -144,9 +141,12 @@ def _restore_rng_state(
         generator.set_state(snapshot["train_generator_state"])
     if device.type == "cuda" and "cuda_rng_state_all" in snapshot:
         torch.cuda.set_rng_state_all(snapshot["cuda_rng_state_all"])
-    if device.type == "mps" and "mps_rng_state" in snapshot:
-        if hasattr(torch.mps, "set_rng_state"):
-            torch.mps.set_rng_state(snapshot["mps_rng_state"])
+    if (
+        device.type == "mps"
+        and "mps_rng_state" in snapshot
+        and hasattr(torch.mps, "set_rng_state")
+    ):
+        torch.mps.set_rng_state(snapshot["mps_rng_state"])
 
 
 # ---------------------------------------------------------------------------

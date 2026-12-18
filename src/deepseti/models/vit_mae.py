@@ -1,6 +1,7 @@
 import torch
 from torch import nn
 
+
 def patchify(
     x: torch.Tensor,
     patch_size: tuple[int, int] = (4, 64),

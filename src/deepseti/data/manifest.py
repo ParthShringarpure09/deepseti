@@ -1,7 +1,6 @@
 import csv
 from pathlib import Path
 
-
 REQUIRED_COLUMNS = {
     "observation_id",
     "source_name",

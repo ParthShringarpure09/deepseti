@@ -4,7 +4,6 @@ Tests for the focused fixes in scripts/train_vit_mae.py:
   - _capture_rng_state / _restore_rng_state faithfully round-trip all states
 """
 import importlib.util
-import sys
 from copy import deepcopy
 from pathlib import Path
 

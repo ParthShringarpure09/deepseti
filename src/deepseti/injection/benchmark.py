@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+
 import numpy as np
 
 from deepseti.injection.signals import (
@@ -10,6 +11,7 @@ from deepseti.injection.signals import (
     inject_nonlinear_drift,
     inject_stationary_narrowband,
 )
+
 
 def load_benchmark_config(path: str | Path) -> dict:
     """Load and validate a synthetic benchmark configuration."""

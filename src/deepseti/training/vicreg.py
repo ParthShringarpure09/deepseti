@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import torch
-from torch import nn
 from torch.nn import functional as F
 
 
@@ -159,60 +158,7 @@ def covariance_loss(
 
     return off_diagonal.pow(2).sum() / projection_dim
 
-def covariance_loss(
-    projection: torch.Tensor,
-) -> torch.Tensor:
-    """
-    Encourage different projection dimensions to contain
-    non-redundant information.
 
-    Parameters
-    ----------
-    projection:
-        Tensor of shape (batch, projection_dim).
-
-    Returns
-    -------
-    torch.Tensor
-        Scalar covariance regularization loss.
-    """
-
-    if projection.ndim != 2:
-        raise ValueError(
-            "Expected projection tensor with shape "
-            "(batch, projection_dim)."
-        )
-
-    batch_size, projection_dim = projection.shape
-
-    if batch_size < 2:
-        raise ValueError(
-            "Covariance loss requires at least two samples in the batch."
-        )
-
-    if projection_dim < 2:
-        raise ValueError(
-            "Covariance loss requires at least two projection dimensions."
-        )
-
-    centered = projection - projection.mean(
-        dim=0,
-        keepdim=True,
-    )
-
-    covariance = (
-        centered.T @ centered
-    ) / (batch_size - 1)
-
-    off_diagonal = covariance.flatten()[:-1].view(
-        projection_dim - 1,
-        projection_dim + 1,
-    )[:, 1:].flatten()
-
-    return (
-        off_diagonal.pow(2).sum()
-        / projection_dim
-    )
 def vicreg_loss(
     projection_a: torch.Tensor,
     projection_b: torch.Tensor,

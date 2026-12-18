@@ -1,10 +1,6 @@
 import numpy as np
 
-from deepseti.injection.signals import (
-    inject_linear_drift,
-    inject_stationary_narrowband,
-)
-
+from deepseti.injection.signals import *
 from deepseti.injection.signals import (
     inject_intermittent,
     inject_linear_drift,
@@ -12,7 +8,6 @@ from deepseti.injection.signals import (
     inject_nonlinear_drift,
     inject_stationary_narrowband,
 )
-from deepseti.injection.signals  import *
 
 
 def test_stationary_narrowband_injection():
@@ -90,11 +85,6 @@ def test_linear_drift_injection():
         frame[unchanged],
     )
 
-from deepseti.injection.signals import (
-    inject_intermittent,
-    inject_linear_drift,
-    inject_stationary_narrowband,
-)
 
 def test_intermittent_injection():
     rng = np.random.default_rng(42)
@@ -130,12 +120,6 @@ def test_intermittent_injection():
         frame[unchanged],
     )
 
-from deepseti.injection.signals import (
-    inject_intermittent,
-    inject_linear_drift,
-    inject_multiple_carriers,
-    inject_stationary_narrowband,
-)
 
 def test_multiple_carriers_injection():
     rng = np.random.default_rng(42)

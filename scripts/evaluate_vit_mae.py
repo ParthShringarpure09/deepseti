@@ -37,6 +37,7 @@ if str(_src) not in sys.path:
 from deepseti.models.vit_mae import ViTMAE, patchify
 from deepseti.utils.device import detect_device
 
+_CPU = torch.device("cpu")
 
 # ---------------------------------------------------------------------------
 # Mask helpers — ported from notebook 09, parameterized from config
@@ -141,7 +142,7 @@ def score_paired_dataset_topk(
     top_fraction: float = 0.002,
     batch_size: int = 16,
     base_seed: int = 42,
-    device: torch.device = torch.device("cpu"),
+    device: torch.device = _CPU,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Score every paired (clean, injected) frame using the final V1 method.
 
@@ -220,7 +221,7 @@ def compute_metrics(
         "auroc": float(roc_auc_score(labels, scores)),
         "auprc": float(average_precision_score(labels, scores)),
         "paired_win_rate": float(np.mean(injected_scores > clean_scores)),
-        "n": int(len(clean_scores)),
+        "n": len(clean_scores),
     }
 
 
@@ -371,7 +372,7 @@ def main() -> None:
     snr_values = sorted({item["robust_snr"] for item in metadata})
     by_snr: dict[str, Any] = {}
 
-    print(f"\nBY SNR")
+    print("\nBY SNR")
     for snr in snr_values:
         indices = np.array([
             i for i, item in enumerate(metadata) if item["robust_snr"] == snr
@@ -389,7 +390,7 @@ def main() -> None:
     morphologies = sorted({item["morphology"] for item in metadata})
     by_morphology: dict[str, Any] = {}
 
-    print(f"\nBY MORPHOLOGY")
+    print("\nBY MORPHOLOGY")
     for morphology in morphologies:
         indices = np.array([
             i for i, item in enumerate(metadata) if item["morphology"] == morphology

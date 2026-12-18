@@ -6,7 +6,6 @@ from urllib.parse import urlparse
 
 from deepseti.data.manifest import load_manifest
 
-
 SOURCE = Path("configs/data/scaleup_observations.csv")
 OUTPUT = Path("configs/data/scaleup_training_manifest.csv")
 
