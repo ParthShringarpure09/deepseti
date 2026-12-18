@@ -221,6 +221,10 @@ def test_checkpoint_selection_uses_clean_validation_loss_only(tmp_path, monkeypa
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.skipif(
+    not (runner.ROOT / "data/processed/fine_v2/train/metadata.csv").exists(),
+    reason="needs the extracted Fine V2 frames (not stored in git)",
+)
 def test_dry_run_end_to_end(tmp_path):
     dry_run_checkpoint = runner.ROOT / "checkpoints" / "dry_run_fine_v2_convae_best.pt"
     try:
