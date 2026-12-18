@@ -4,6 +4,14 @@ version = "0.1.0"
 description = "Self-supervised anomaly detection for radio technosignature searches."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+license = "MIT"
+authors = [{ name = "Parth Shringarpure" }]
+keywords = ["seti", "technosignatures", "anomaly-detection", "self-supervised-learning", "masked-autoencoder", "radio-astronomy", "pytorch"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 
 dependencies = [
     "numpy>=2.0",
@@ -17,6 +25,9 @@ dependencies = [
     "tqdm>=4.70.1",
     "pyyaml>=6.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/ParthShringarpure09/deepseti"
 
 [dependency-groups]
 dev = [
@@ -39,3 +50,4 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 88
 target-version = "py312"
+extend-exclude = ["notebooks"]
